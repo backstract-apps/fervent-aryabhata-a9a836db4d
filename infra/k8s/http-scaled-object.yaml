@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: fervent-aryabhata-a9a836db4d-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-east-2-backstractelb-2f2053-coll-10a8df70e00d4d35b74f86b296b79dfe/ # e.g. /infallible-naveen-... fervent-aryabhata-a9a836db4d/
+  scaleTargetRef:
+    name: fervent-aryabhata-a9a836db4d-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: fervent-aryabhata-a9a836db4d-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
